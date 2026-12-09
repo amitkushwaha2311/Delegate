@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-delegate_x}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+      POSTGRES_DB: ${POSTGRES_DB:-delegate_x}
+    volumes:
+      - delegatex_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-delegate_x} -d ${POSTGRES_DB:-delegate_x}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-delegate_x}:${POSTGRES_PASSWORD:-change-me-local-only}@postgres:5432/${POSTGRES_DB:-delegate_x}
+      DELEGATE_X_MODE: ${DELEGATE_X_MODE:-staging}
+      DELEGATE_X_AUTO_CREATE_TABLES: "false"
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - delegatex_keystore:/data/keys
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-delegate_x}:${POSTGRES_PASSWORD:-change-me-local-only}@postgres:5432/${POSTGRES_DB:-delegate_x}
+      DELEGATE_X_MODE: ${DELEGATE_X_MODE:-staging}
+      DELEGATE_X_AUTO_CREATE_TABLES: "false"
+      DELEGATE_X_STRICT_AGENT_REGISTRATION: "true"
+      DELEGATE_X_KEYSTORE_DIR: /data/keys
+      DELEGATE_X_KEYSTORE_MASTER_KEY: ${DELEGATE_X_KEYSTORE_MASTER_KEY:-replace-with-32-byte-random-secret}
+      DELEGATE_X_CORS_ORIGINS: ${DELEGATE_X_CORS_ORIGINS:-https://app.delegatex.local}
+      DELEGATE_X_TRUSTED_PROXIES: ${DELEGATE_X_TRUSTED_PROXIES:-127.0.0.1}
+      DELEGATE_X_RATE_LIMIT_AUTH: ${DELEGATE_X_RATE_LIMIT_AUTH:-30}
+      DELEGATE_X_RATE_LIMIT_API: ${DELEGATE_X_RATE_LIMIT_API:-120}
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  delegatex_pgdata:
+  delegatex_keystore:

@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.secret
+.delegate_x_keys/
+keys.enc.json
+.dev_master.key
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Smart Contracts (future build/cache artifacts)
+contracts/out/
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+

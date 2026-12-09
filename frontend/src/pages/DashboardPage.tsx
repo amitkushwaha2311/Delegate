@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
+import { SafeImage } from '../components/SafeImage';
 import { StatusBadge } from '../components/StatusBadge';
 import {
   ApiError,
@@ -653,9 +654,10 @@ export function DashboardPage() {
               </div>
               <div className="dx-sd-overlap-frame" data-scroll-parallax="36">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/counterfactual-sim.jpg"
                     alt="DELEGATE-X control plane topology wall"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
@@ -732,10 +734,10 @@ export function DashboardPage() {
               </div>
               <div className="dx-sd-back-media" data-scroll-parallax="48">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/graph-explorer.jpg"
                     alt="Distributed agent network interconnects"
-                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
@@ -758,20 +760,19 @@ export function DashboardPage() {
             <div className="dx-sd-split-reverse">
               <div className="dx-sd-back-media" data-scroll-parallax="40">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/graph-explorer.jpg"
                     alt="Delegation hierarchy racks"
-                    loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media pos-low"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
                 </div>
                 <div className="dx-sd-secondary-inset" aria-hidden="true">
-                  <img
+                  <SafeImage
                     src="/casaul/counterfactual-sim.jpg"
                     alt=""
-                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                 </div>
@@ -852,10 +853,10 @@ export function DashboardPage() {
               </div>
               <div className="dx-sd-back-media" data-scroll-parallax="36">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/evidence-audit.jpg"
                     alt="Cryptographic signal verification hardware"
-                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
@@ -891,10 +892,9 @@ export function DashboardPage() {
                   <strong>{reviewCount}</strong>
                 </div>
                 <div className="dx-sd-clip-box" data-scroll-clip style={{ marginTop: 8 }}>
-                  <img
+                  <SafeImage
                     src="/casaul/safety-recommendations.jpg"
                     alt="Policy enforcement valve manifold"
-                    loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
@@ -942,10 +942,10 @@ export function DashboardPage() {
             <div className="dx-sd-split-reverse">
               <div className="dx-sd-back-media" data-scroll-parallax="38">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/safety-recommendations.jpg"
                     alt="Emergency shutoff and human approval manifold"
-                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
@@ -1036,20 +1036,19 @@ export function DashboardPage() {
               </div>
               <div className="dx-sd-back-media" data-scroll-parallax="34">
                 <div className="dx-sd-clip-box" data-scroll-clip>
-                  <img
+                  <SafeImage
                     src="/casaul/counterfactual-sim.jpg"
                     alt="Isolated runtime infrastructure"
-                    loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media pos-low"
                   />
                   <div className="dx-sd-media-scrim" aria-hidden="true" />
                 </div>
                 <div className="dx-sd-secondary-inset" aria-hidden="true">
-                  <img
+                  <SafeImage
                     src="/casaul/evidence-audit.jpg"
                     alt=""
-                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />
                 </div>
@@ -1103,10 +1102,9 @@ export function DashboardPage() {
                   <Link2 size={16} color="#A69A77" aria-hidden="true" />
                 </div>
                 <div className="dx-sd-clip-box" data-scroll-clip style={{ marginBottom: 14, aspectRatio: '21 / 9' }}>
-                  <img
+                  <SafeImage
                     src="/casaul/evidence-audit.jpg"
                     alt="Immutable audit evidence signal"
-                    loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                     className="dx-sd-media"
                   />

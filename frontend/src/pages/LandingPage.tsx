@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { LandingFooter } from '../components/LandingFooter';
+import { SafeImage } from '../components/SafeImage';
 
 const SHOWREEL_DESKTOP = '/media/delegatex-showreel.mp4';
 const SHOWREEL_MOBILE = '/media/delegatex-showreel-mobile.mp4';
@@ -154,7 +155,7 @@ export function LandingPage() {
 
       {/* Hero */}
       <section id="editorial-statement" className="dx-causal-hero dx-causal-has-bg">
-        <img
+        <SafeImage
           src="/casaul/counterfactual-sim.jpg"
           alt=""
           aria-hidden="true"
@@ -252,7 +253,7 @@ export function LandingPage() {
             </div>
           </div>
           <div className="dx-causal-feature-photo">
-            <img
+            <SafeImage
               src="/casaul/evidence-audit.jpg"
               alt="Hardware signal verification and deterministic authorization boundary"
               className="dx-causal-photo-img"
@@ -267,7 +268,7 @@ export function LandingPage() {
 
       {/* 02–07 · Core Architecture Grid */}
       <section id="delegation" className="dx-causal-section dx-causal-band-alt dx-causal-has-bg">
-        <img
+        <SafeImage
           src="/casaul/graph-explorer.jpg"
           alt=""
           aria-hidden="true"
@@ -304,7 +305,7 @@ export function LandingPage() {
       <section className="dx-causal-section">
         <div className="dx-causal-container dx-causal-two-col" data-reveal>
           <article className="dx-causal-panel dx-causal-panel-bg">
-            <img
+            <SafeImage
               src="/casaul/safety-recommendations.jpg"
               alt=""
               aria-hidden="true"
@@ -322,7 +323,7 @@ export function LandingPage() {
             </div>
           </article>
           <article className="dx-causal-panel dx-causal-panel-bg">
-            <img
+            <SafeImage
               src="/casaul/evidence-audit.jpg"
               alt=""
               aria-hidden="true"
@@ -347,7 +348,7 @@ export function LandingPage() {
 
       {/* Protocol Showreel (Preserved 17.98s Film) */}
       <section id="showreel" className="dx-causal-section dx-causal-band-alt dx-causal-has-bg">
-        <img
+        <SafeImage
           src="/casaul/evidence-audit.jpg"
           alt=""
           aria-hidden="true"
@@ -381,7 +382,7 @@ export function LandingPage() {
 
       {/* 09 · Architecture and Trust Boundaries */}
       <section id="boundaries" className="dx-causal-section dx-causal-has-bg">
-        <img
+        <SafeImage
           src="/casaul/safety-recommendations.jpg"
           alt=""
           aria-hidden="true"
@@ -428,7 +429,7 @@ export function LandingPage() {
 
       {/* 10 · Enter the Control Plane (Final Section — No Footer) */}
       <section className="dx-causal-cta-band dx-causal-has-bg">
-        <img
+        <SafeImage
           src="/casaul/counterfactual-sim.jpg"
           alt=""
           aria-hidden="true"

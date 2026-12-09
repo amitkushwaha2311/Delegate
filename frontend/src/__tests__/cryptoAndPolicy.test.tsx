@@ -11,6 +11,7 @@ import {
 } from '../lib/crypto';
 import { signedRequest } from '../lib/api';
 import { Modal } from '../components/Modal';
+import { SafeImage } from '../components/SafeImage';
 import { StatusBadge } from '../components/StatusBadge';
 import { LandingPage } from '../pages/LandingPage';
 
@@ -134,5 +135,12 @@ describe('Phase 13 UI Security States & Landing Page', () => {
     expect(dialog.getAttribute('aria-modal')).toBe('true');
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('SafeImage renders graceful fallback on image load error', () => {
+    render(<SafeImage src="/broken.jpg" alt="Runtime preview" fallbackLabel="UNAVAILABLE" />);
+    const img = screen.getByRole('img', { name: 'Runtime preview' });
+    fireEvent.error(img);
+    expect(screen.getByText('UNAVAILABLE')).toBeTruthy();
   });
 });
